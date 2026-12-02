@@ -55,7 +55,7 @@ public class AoC2026_2Dec {
                 */
                 
             }
-            System.out.println (freqMap);
+            System.out.println (freqMap); // ended up calculating part 2 off a calculator with the printed Frequency Map!
             
             char [] preferredOrder = { 'r', 'v', 'b', 'g', 'y', 'o'};
             int toBeSubtracted = 0;
