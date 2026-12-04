@@ -59,15 +59,16 @@ public class AoC2026_3Dec {
             myReader.close();
             
             
-            count = goFigure (grid);
-            //count_part2 = goFigure2 (grid);
+            //count = goFigure (grid);
+            count_part2 = goFigure2 (grid);
 
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
             e.printStackTrace();
         }
-        printCharGrid(grid);
-        System.out.println (count) ;
+        //printCharGrid(grid);
+        //System.out.println (count);
+        System.out.println (count_part2);
         
     }
 	
@@ -82,6 +83,21 @@ public class AoC2026_3Dec {
 				}
 			}
 			System.out.println("");
+		}
+		return numOfSquares;
+	}
+	
+	private static int goFigure2(char[][] workingGrid) {
+		int numOfSquares = 0;
+		for(int i = 0; i < workingGrid.length;i++) {
+			for(int j = 0; j < workingGrid[0].length; j++) {
+				if (workingGrid[i][j] == '#') {
+					//System.out.println ("i = " + i);
+					//System.out.println ("j = " + j);
+					numOfSquares = numOfSquares + countSquaresFromHere2 (workingGrid, i, j);
+				}
+			}
+			//System.out.println("");
 		}
 		return numOfSquares;
 	}
@@ -104,6 +120,36 @@ public class AoC2026_3Dec {
 				}
 			}
 			n++;
+		}
+
+		
+		return num;
+	}
+	
+	private static int countSquaresFromHere2(char[][] workingGrid, int i, int j) {
+		//scan the line to the right and below to see if there are any stars, else no squares for the star found at i,j
+		int num = 0;
+		int sizeX = workingGrid.length;
+		int sizeY = workingGrid[0].length;
+		//System.out.println("First point at: " + i + "," + j);
+		//int n = 1;
+		for (int x = i; x < sizeX; x++) {
+			for (int y = j+1; y < sizeY; y++) {
+		
+				//n++;
+				if (workingGrid[x][y] == '#') {
+					//System.out.println("Second point at: " + x + "," + y);
+					int dX = x-i;
+					int dY = y-j;
+					if (y - dX >= 0 && y-dY-dX >= 0 && x + dY < sizeX) {
+						if (workingGrid[x + dY][y - dX]=='#' && workingGrid[x + dY - dX][y-dY-dX]=='#') { 
+							//System.out.println("Found square at:" + i + "," + j + "-->" + (x) + "," + (y) + "::" + (i-dX) + "," + (y+dX) + "-->" + (i-dX) + "," + (y-dY));
+							num++;
+						}
+					}
+				}
+				//n++;
+			}
 		}
 
 		
